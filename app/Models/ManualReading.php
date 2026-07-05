@@ -10,7 +10,11 @@ class ManualReading extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
+        'class_name',
         'measured_at',
+        'object_name',
+        'object_weight_grams',
         'time_seconds',
         'velocity_mps',
         'distance_meters',
@@ -22,10 +26,16 @@ class ManualReading extends Model
     {
         return [
             'measured_at' => 'datetime',
+            'object_weight_grams' => 'decimal:2',
             'time_seconds' => 'decimal:6',
             'velocity_mps' => 'decimal:4',
             'distance_meters' => 'decimal:3',
             'gravity_mps2' => 'decimal:3',
         ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

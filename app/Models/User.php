@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'class_name',
     ];
 
     /**
@@ -45,5 +47,20 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public static function studentClasses(): array
+    {
+        return ['X MIPA A', 'X MIPA B', 'X MIPA C'];
+    }
+
+    public function isTeacher(): bool
+    {
+        return $this->role === 'guru';
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->role === 'siswa';
     }
 }
